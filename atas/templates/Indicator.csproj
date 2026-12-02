@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Сборка под ATAS X на macOS: dotnet build -c Release → bin/Release/net10.0/<Name>.dll
+       Нужен клон macro-feed (по умолчанию ~/macro-feed): git clone https://github.com/sunday10morning/macro-feed ~/macro-feed
+       Другое место — dotnet build -c Release -p:MacroFeed=/path/to/macro-feed -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MyIndicator</AssemblyName>
+    <MacroFeed Condition="'$(MacroFeed)' == ''">$(HOME)/macro-feed</MacroFeed>
+  </PropertyGroup>
+
+  <Import Project="$(MacroFeed)/atas/Atas.Shared.props" />
+
+</Project>

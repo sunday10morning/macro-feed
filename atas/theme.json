@@ -1,0 +1,30 @@
+{
+  "font": "Helvetica Neue",
+  "fontSize": 9,
+  "colors": {
+    "long": "#2ECC96",
+    "short": "#E0566B",
+    "warn": "#F0BE50",
+    "neutral": "#7D8190",
+    "text": "#E6E8EF",
+    "text2": "#C9CCD6",
+    "muted": "#7D8190",
+    "bg": "#15161B",
+    "card": "#1C1D23",
+    "border": "#2D3038",
+    "divider": "#24262E",
+    "track": "#22242B"
+  },
+  "panel": {
+    "buttonSize": 40,
+    "padX": 18,
+    "padY": 16,
+    "minWidth": 380,
+    "maxHeightPct": 70,
+    "shadow": true
+  },
+  "lines": {
+    "width": 1,
+    "widthBold": 3
+  }
+}

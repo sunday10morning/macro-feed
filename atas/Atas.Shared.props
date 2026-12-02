@@ -1,0 +1,45 @@
+<!--
+  Общие настройки сборки для всех ATAS-индикаторов.
+  Подключается из .csproj индикатора одной строкой (см. templates/Indicator.csproj):
+    <Import Project="$(MacroFeed)/atas/Atas.Shared.props" />
+  Даёт: ссылки на DLL ATAS X + исходники atas/shared/*.cs, вкомпилированные в DLL индикатора
+  (отдельная общая DLL не нужна — каждый индикатор остаётся одним самодостаточным файлом).
+-->
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ATAS_BASE Condition="'$(ATAS_BASE)' == ''">/Applications/ATAS X.app/Contents/MonoBundle</ATAS_BASE>
+    <TradingSharedDir>$(MSBuildThisFileDirectory)shared/</TradingSharedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ATAS.Indicators">
+      <HintPath>$(ATAS_BASE)/ATAS.Indicators.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ATAS.DataFeedsCore">
+      <HintPath>$(ATAS_BASE)/ATAS.DataFeedsCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OFT.Rendering">
+      <HintPath>$(ATAS_BASE)/OFT.Rendering.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Utils.Common">
+      <HintPath>$(ATAS_BASE)/Utils.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OFT.Attributes" Condition="Exists('$(ATAS_BASE)/OFT.Attributes.dll')">
+      <HintPath>$(ATAS_BASE)/OFT.Attributes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="$(TradingSharedDir)*.cs" Link="Shared/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
